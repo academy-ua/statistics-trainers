@@ -306,11 +306,11 @@
         t.blanks.forEach(function (b, k) { var v = sels[k].value; if (v === '') complete = false; else if (+v !== b.a) ok = false; });
         return { complete: complete, ok: complete && ok };
       },
-      mark: function () { t.blanks.forEach(function (b, k) { if (+sels[k].value !== b.a) sels[k].classList.add('bad'); }); },
+      mark: function () { t.blanks.forEach(function (b, k) { if (sels[k].value === '' || +sels[k].value !== b.a) sels[k].classList.add('bad'); }); },
       clear: function () { sels.forEach(function (s) { s.classList.remove('bad'); }); },
       reveal: function () {
         t.blanks.forEach(function (b, k) {
-          var good = +sels[k].value === b.a;
+          var good = sels[k].value !== '' && +sels[k].value === b.a;
           sels[k].classList.add(good ? 'right' : 'bad');
           if (!good) whyBox.appendChild(fb('why bad', '<b>Пропуск ' + (k + 1) + ': правильно «' + b.opts[b.a] + '»' +
             (sels[k].value !== '' ? ', а не «' + b.opts[+sels[k].value] + '»' : '') + '.</b> ' + (b.why || '')));
