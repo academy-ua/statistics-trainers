@@ -295,7 +295,7 @@
       if (i % 2 === 0) { if (c) para.appendChild(h('span', { html: c })); return; }
       var b = t.blanks[+c], s = h('select', { class: 'blank', 'aria-label': 'Пропуск ' + (+c + 1) });
       s.appendChild(h('option', { value: '', text: '…' }));
-      shuffle(b.opts.map(function (o, k) { return k; })).forEach(function (k) { s.appendChild(h('option', { value: String(k), text: b.opts[k] })); });
+      shuffle(b.opts.map(function (o, k) { return k; })).forEach(function (k) { s.appendChild(h('option', { value: String(k), text: strip(b.opts[k]) })); });
       s.addEventListener('change', function () { s.classList.remove('bad'); api.onchange(); });
       sels[+c] = s; para.appendChild(s);
     });
